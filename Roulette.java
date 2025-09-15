@@ -539,7 +539,7 @@ private static void typeOfBet(Scanner scan, int betType, int playerNumber, int b
          System.out.println("Player " + i + " : Spinning...");
          char isDead = chance6.charAt(random.nextInt(chance6.length()));
  
-         if (isDead == '1') { 
+         if (isDead == 1) { 
              System.out.println("Player " + i + " is dead. Moving on.");
              deadPlayers.add(i);
          } else {
@@ -746,7 +746,7 @@ private static void typeOfBet(Scanner scan, int betType, int playerNumber, int b
                                             System.out.println("This is was a 1/500 chance this happens!");
                                             System.out.println("If you can guess the passcode, you will get a special message. Guess Passcode:");
                                             String userGuess = scan.nextLine();
-                                            if(userGuess.toLowerCase() == "popcorn"){
+                                            if(userGuess.equalsIgnoreCase("popcorn")){
                                                 System.out.println("You guessed right!");
                                                 System.out.println("The secret message is....");
                                                 scan.nextLine();
@@ -762,7 +762,9 @@ private static void typeOfBet(Scanner scan, int betType, int playerNumber, int b
                                          
                                         }else{
                                             System.out.println("YOU ARE DEAD!!!");
-                                        }scan.close();
+                                        }
 
 
-}}}}}}}}}}}}}
+}}}}}}}}}}}
+scan.close();
+}}
