@@ -339,10 +339,10 @@ private static void typeOfBet(Scanner scan, int betType, int playerNumber, int b
             }
             break;
 
-        case 4: // Line Bet (Fixing this bet)
+        case 4: // Line Bet
             System.out.println("Enter the starting number of the line bet: ");
             num1 = scan.nextInt(); scan.nextLine();
-            if (num1 >= 1 && num1 <= 31) {
+            if (num1 == 1 ||num1 == 4 ||num1 == 7 ||num1 == 10 ||num1 == 13 || num1 == 13 ||num1 == 16 ||num1 == 19 ||num1 == 22 ||num1 == 25 || num1 == 28 ||num1 == 31 ||num1 == 34) {
                 playerBets.put(betType, num1 + "," + (num1 + 1) + "," + (num1 + 2) + "," + (num1 + 3) + "," + (num1 + 4) + "," + (num1 + 5));
                 System.out.println("Valid Bet.");
             } else {
@@ -472,9 +472,6 @@ private static void typeOfBet(Scanner scan, int betType, int playerNumber, int b
     playerBetMap.put(playerNumber, playerBets);
     System.out.println("Turn Complete");
 }
-
-
-        
  public static void FortuneStyle(Scanner scan) {
      Random random = new Random();
      
@@ -519,8 +516,6 @@ private static void typeOfBet(Scanner scan, int betType, int playerNumber, int b
         }     
     }
 }
-
- 
  public static void Multiplayer(Scanner scan) {
      Random random = new Random();
  
@@ -745,7 +740,7 @@ private static void typeOfBet(Scanner scan, int betType, int playerNumber, int b
                                     }
                                     if(responce.equals("y")){
                                         System.out.println("Wow! You really do want to die!");
-                                        int lastChance = random.nextInt(100);
+                                        int lastChance = random.nextInt(500);
                                         if(lastChance == 1){
                                             System.out.println("GUN MALFUNCTIONED! You are STILL ALIVE! ");
                                             System.out.println("This is a 0.00139% chance this happens!");
