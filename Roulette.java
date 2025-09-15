@@ -743,8 +743,26 @@ private static void typeOfBet(Scanner scan, int betType, int playerNumber, int b
                                         int lastChance = random.nextInt(500);
                                         if(lastChance == 1){
                                             System.out.println("GUN MALFUNCTIONED! You are STILL ALIVE! ");
-                                            System.out.println("This is a 0.00139% chance this happens!");
+                                            System.out.println("This is was a 1/500 chance this happens!");
+                                            System.out.println("If you can guess the passcode, you will get a special message. Guess Passcode:");
+                                            String userGuess = scan.nextLine();
+                                            if(userGuess.toLowerCase() == "popcorn"){
+                                                System.out.println("You guessed right!");
+                                                System.out.println("The secret message is....");
+                                                scan.nextLine();
+                                                scan.nextLine();
+                                                scan.nextLine();
+                                                scan.nextLine();
+                                                scan.nextLine();
+                                                System.out.println("Cat boy likes to run!");
+
+                                            }else{
+                                                System.out.println("You were wrong, sorry.");
+                                            }
+                                         
                                         }else{
                                             System.out.println("YOU ARE DEAD!!!");
-                                        } scan.close();
+                                        }scan.close();
+
+
 }}}}}}}}}}}}}
