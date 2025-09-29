@@ -722,6 +722,7 @@ private static void typeOfBet(Scanner scan, int betType, int playerNumber, int b
                                 if (responce.equals("n")){
                                     System.out.println("You're such a loser. Take some risks and go kys!");
                                 }
+
                                 if (responce.equals("y")){
                                 System.out.println("Chance of death: 1 of 2");
                                 System.out.println("Spinning...");
@@ -763,8 +764,6 @@ private static void typeOfBet(Scanner scan, int betType, int playerNumber, int b
                                         }else{
                                             System.out.println("YOU ARE DEAD!!!");
                                         }
-
-
 }}}}}}}}}}}
 scan.close();
 }}
