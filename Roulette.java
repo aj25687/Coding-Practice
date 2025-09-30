@@ -60,6 +60,10 @@ import java.lang.Math;
     int rounds = 0;
     for(;;){
         rounds ++;
+        for (int i = 1; i <= numPlayers; i++) {
+            playerBetMap.put(i, new HashMap<>());
+            playerBetAmount.put(i, 0);
+    }
     for (int i = 1; i <= numPlayers; i++) {
         System.out.print("----------------\n What type of bet would player " + i + " like to place?");
         int betType = scan.nextInt(); scan.nextLine();
@@ -113,6 +117,8 @@ public static void betResult() {
     for (int i = 1; i <= numPlayers; i++) {
         HashMap<Integer, String> playerBets = playerBetMap.get(i);  // Get player bets
 
+        System.out.println(playerBetMap);
+
         // Check each bet type for the player
         for (Map.Entry<Integer, String> entry : playerBets.entrySet()) {
             int betType = entry.getKey();
@@ -122,7 +128,7 @@ public static void betResult() {
             if (betType == 1) {
                 if (betValue.equals(wheel)) {
                     System.out.println("Player " + i + " wins on a Straight Bet!");
-                    playerBalances.put(i, playerBalances.get(i) + 35 * playerBetAmount.get(i));  // 35:1 payout for a straight bet
+                    playerBalances.put(i, playerBalances.get(i) + 36 * playerBetAmount.get(i));  // 35:1 payout for a straight bet
                 } else {
                     System.out.println("Player " + i + " loses on a Straight Bet.");
                 }
@@ -132,7 +138,7 @@ public static void betResult() {
                 String[] numbers = betValue.split(",");
                 if (Arrays.asList(numbers).contains(wheel)) {
                     System.out.println("Player " + i + " wins on a Split Bet!");
-                    playerBalances.put(i, playerBalances.get(i) + 17 * playerBetAmount.get(i));  // 17:1 payout for a split bet
+                    playerBalances.put(i, playerBalances.get(i) + 18 * playerBetAmount.get(i));  // 17:1 payout for a split bet
                 } else {
                     System.out.println("Player " + i + " loses on a Split Bet.");
                 }
@@ -142,7 +148,7 @@ public static void betResult() {
                 String[] numbers = betValue.split(",");
                 if (Arrays.asList(numbers).contains(wheel)) {
                     System.out.println("Player " + i + " wins on a Street Bet!");
-                    playerBalances.put(i, playerBalances.get(i) + 11 * playerBetAmount.get(i));  // 11:1 payout for a street bet
+                    playerBalances.put(i, playerBalances.get(i) + 12 * playerBetAmount.get(i));  // 11:1 payout for a street bet
                 } else {
                     System.out.println("Player " + i + " loses on a Street Bet.");
                 }
@@ -152,7 +158,7 @@ public static void betResult() {
                 String[] numbers = betValue.split(",");
                 if (Arrays.asList(numbers).contains(wheel)) {
                     System.out.println("Player " + i + " wins on a Line Bet!");
-                    playerBalances.put(i, playerBalances.get(i) + 5 * playerBetAmount.get(i));  // 5:1 payout for a line bet
+                    playerBalances.put(i, playerBalances.get(i) + 6 * playerBetAmount.get(i));  // 5:1 payout for a line bet
                 } else {
                     System.out.println("Player " + i + " loses on a Line Bet.");
                 }
@@ -162,7 +168,7 @@ public static void betResult() {
                 String[] numbers = betValue.split(",");
                 if (Arrays.asList(numbers).contains(wheel)) {
                     System.out.println("Player " + i + " wins on a Corner Bet!");
-                    playerBalances.put(i, playerBalances.get(i) + 8 * playerBetAmount.get(i));  // 8:1 payout for a corner bet
+                    playerBalances.put(i, playerBalances.get(i) + 9 * playerBetAmount.get(i));  // 8:1 payout for a corner bet
                 } else {
                     System.out.println("Player " + i + " loses on a Corner Bet.");
                 }
@@ -172,7 +178,7 @@ public static void betResult() {
                 String[] numbers = betValue.split(",");
                 if (Arrays.asList(numbers).contains(wheel)) {
                     System.out.println("Player " + i + " wins on a Double Street Bet!");
-                    playerBalances.put(i, playerBalances.get(i) + 5 * playerBetAmount.get(i));  // 5:1 payout for a double street bet
+                    playerBalances.put(i, playerBalances.get(i) + 6 * playerBetAmount.get(i));  // 5:1 payout for a double street bet
                 } else {
                     System.out.println("Player " + i + " loses on a Double Street Bet.");
                 }
@@ -182,7 +188,7 @@ public static void betResult() {
                 String[] numbers = betValue.split(",");
                 if (Arrays.asList(numbers).contains(wheel)) {
                     System.out.println("Player " + i + " wins on a Basket Bet!");
-                    playerBalances.put(i, playerBalances.get(i) + 6 * playerBetAmount.get(i));  // 6:1 payout for a basket bet
+                    playerBalances.put(i, playerBalances.get(i) + 7 * playerBetAmount.get(i));  // 6:1 payout for a basket bet
                 } else {
                     System.out.println("Player " + i + " loses on a Basket Bet.");
                 }
@@ -192,7 +198,7 @@ public static void betResult() {
                 String[] numbers = betValue.split(",");
                 if (Arrays.asList(numbers).contains(wheel)) {
                     System.out.println("Player " + i + " wins on a First Four Bet!");
-                    playerBalances.put(i, playerBalances.get(i) + 8 * playerBetAmount.get(i));  // 8:1 payout for a first four bet
+                    playerBalances.put(i, playerBalances.get(i) + 9 * playerBetAmount.get(i));  // 8:1 payout for a first four bet
                 } else {
                     System.out.println("Player " + i + " loses on a First Four Bet.");
                 }
@@ -202,7 +208,7 @@ public static void betResult() {
                 String[] numbers = betValue.split(",");
                 if (Arrays.asList(numbers).contains(wheel)) {
                     System.out.println("Player " + i + " wins on a Top Line Bet!");
-                    playerBalances.put(i, playerBalances.get(i) + 6 * playerBetAmount.get(i));  // 6:1 payout for a top line bet
+                    playerBalances.put(i, playerBalances.get(i) + 7 * playerBetAmount.get(i));  // 6:1 payout for a top line bet
                 } else {
                     System.out.println("Player " + i + " loses on a Top Line Bet.");
                 }
@@ -212,7 +218,7 @@ public static void betResult() {
                 String[] numbers = betValue.split(",");
                 if (Arrays.asList(numbers).contains(wheel)) {
                     System.out.println("Player " + i + " wins on an Low Bet!");
-                    playerBalances.put(i, playerBalances.get(i) + 2 * playerBetAmount.get(i));  // 2:1 payout for outside bets
+                    playerBalances.put(i, playerBalances.get(i) + 3 * playerBetAmount.get(i));  // 2:1 payout for outside bets
                 } else {
                     System.out.println("Player " + i + " loses on an Low Bet.");
                 }
@@ -221,7 +227,7 @@ public static void betResult() {
                 String[] numbers = betValue.split(",");
                 if (Arrays.asList(numbers).contains(wheel)) {
                     System.out.println("Player " + i + " wins on an High Bet!");
-                    playerBalances.put(i, playerBalances.get(i) + 2 * playerBetAmount.get(i));  // 2:1 payout for outside bets
+                    playerBalances.put(i, playerBalances.get(i) + 3 * playerBetAmount.get(i));  // 2:1 payout for outside bets
                 } else {
                     System.out.println("Player " + i + " loses on an High Bet.");
                 }
@@ -230,7 +236,7 @@ public static void betResult() {
                 String[] numbers = betValue.split(",");
                 if (Arrays.asList(numbers).contains(wheel)) {
                     System.out.println("Player " + i + " wins on an Red/Black Bet!");
-                    playerBalances.put(i, playerBalances.get(i) + 2 * playerBetAmount.get(i));  // 2:1 payout for outside bets
+                    playerBalances.put(i, playerBalances.get(i) + 3 * playerBetAmount.get(i));  // 2:1 payout for outside bets
                 } else {
                     System.out.println("Player " + i + " loses on an Red/Black Bet.");
                 }
@@ -239,7 +245,7 @@ public static void betResult() {
                 String[] numbers = betValue.split(",");
                 if (Arrays.asList(numbers).contains(wheel)) {
                     System.out.println("Player " + i + " wins on an Even/Odd Bet!");
-                    playerBalances.put(i, playerBalances.get(i) + 2 * playerBetAmount.get(i));  // 2:1 payout for outside bets
+                    playerBalances.put(i, playerBalances.get(i) + 3 * playerBetAmount.get(i));  // 2:1 payout for outside bets
                 } else {
                     System.out.println("Player " + i + " loses on an Even/Odd Bet.");
                 }
@@ -248,7 +254,7 @@ public static void betResult() {
                 String[] numbers = betValue.split(",");
                 if (Arrays.asList(numbers).contains(wheel)) {
                     System.out.println("Player " + i + " wins on an Dozen Bet!");
-                    playerBalances.put(i, playerBalances.get(i) + 2 * playerBetAmount.get(i));  // 2:1 payout for outside bets
+                    playerBalances.put(i, playerBalances.get(i) + 3 * playerBetAmount.get(i));  // 2:1 payout for outside bets
                 } else {
                     System.out.println("Player " + i + " loses on an Dozen Bet.");
                 }
@@ -257,7 +263,7 @@ public static void betResult() {
                 String[] numbers = betValue.split(",");
                 if (Arrays.asList(numbers).contains(wheel)) {
                     System.out.println("Player " + i + " wins on an Column Bet!");
-                    playerBalances.put(i, playerBalances.get(i) + 2 * playerBetAmount.get(i));  // 2:1 payout for outside bets
+                    playerBalances.put(i, playerBalances.get(i) + 3 * playerBetAmount.get(i));  // 2:1 payout for outside bets
                 } else {
                     System.out.println("Player " + i + " loses on an Column Bet.");
                 }
@@ -267,7 +273,7 @@ public static void betResult() {
                 String[] numbers = betValue.split(",");
                 if (Arrays.asList(numbers).contains(wheel)) {
                     System.out.println("Player " + i + " wins on a Snake Bet!");
-                    playerBalances.put(i, playerBalances.get(i) + 11 * playerBetAmount.get(i));  // 11:1 payout for a snake bet
+                    playerBalances.put(i, playerBalances.get(i) + 12 * playerBetAmount.get(i));  // 11:1 payout for a snake bet
                 } else {
                     System.out.println("Player " + i + " loses on a Snake Bet.");
                 }
@@ -275,8 +281,6 @@ public static void betResult() {
         }
     }
 }
-
-
 private static void typeOfBet(Scanner scan, int betType, int playerNumber, int betAmount) {
     
     int[] streetOptions = {1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31, 34};
@@ -441,7 +445,10 @@ private static void typeOfBet(Scanner scan, int betType, int playerNumber, int b
             System.out.println("Choose Dozen: 1 (1-12), 2 (13-24), 3 (25-36)");
             int dozen = scan.nextInt(); scan.nextLine();
             if (dozen >= 1 && dozen <= 3) {
-                playerBets.put(betType, (dozen - 1) * 12 + 1 + "-" + (dozen * 12));
+                if(dozen == 1){playerBets.put(betType, "1,2,3,4,5,6,7,8,9,10,11,12");}
+                if(dozen == 2){playerBets.put(betType, "13,14,15,16,17,18,19,20,21,22,23,24");}
+                if(dozen == 3){playerBets.put(betType, "25,26,27,28,29,30,31,32,33,34,35,36");}
+
                 System.out.println("Valid Bet.");
             } else {
                 System.out.println("Invalid Bet. Turn skipped for player " + playerNumber);
@@ -452,7 +459,10 @@ private static void typeOfBet(Scanner scan, int betType, int playerNumber, int b
             System.out.println("Choose Column: 1, 2, or 3");
             int column = scan.nextInt(); scan.nextLine();
             if (column >= 1 && column <= 3) {
-                playerBets.put(betType, "Column " + column);
+                if(column ==1){playerBets.put(betType, "1,4,7,10,13,16,19,22,25,28,31,34");}
+                if(column ==2){playerBets.put(betType, "2,5,8,11,14,17,20,23,26,29,32,35");}
+                if(column ==3){playerBets.put(betType, "3,6,9,12,15,18,21,24,27,30,33,36");}
+
                 System.out.println("Valid Bet.");
             } else {
                 System.out.println("Invalid Bet. Turn skipped for player " + playerNumber);
@@ -468,7 +478,7 @@ private static void typeOfBet(Scanner scan, int betType, int playerNumber, int b
             System.out.println("Invalid bet type.");
             return;
     }
-
+    
     playerBetMap.put(playerNumber, playerBets);
     System.out.println("Turn Complete");
 }
@@ -539,7 +549,7 @@ private static void typeOfBet(Scanner scan, int betType, int playerNumber, int b
          System.out.println("Player " + i + " : Spinning...");
          char isDead = chance6.charAt(random.nextInt(chance6.length()));
  
-         if (isDead == 1) { 
+         if (isDead == '1') { 
              System.out.println("Player " + i + " is dead. Moving on.");
              deadPlayers.add(i);
          } else {
@@ -764,6 +774,4 @@ private static void typeOfBet(Scanner scan, int betType, int playerNumber, int b
                                         }else{
                                             System.out.println("YOU ARE DEAD!!!");
                                         }
-}}}}}}}}}}}
-scan.close();
-}}
+}}}}}}}}}}}}}
