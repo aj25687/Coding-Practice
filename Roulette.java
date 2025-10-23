@@ -82,14 +82,12 @@ import java.lang.Math;
     System.out.println();
     betResult();
     //TODO make this based on who has the most money
-    System.out.println("\n--- Player Balances after Round "+rounds+" ---");
-    
-    for (int playerNumber = 1; playerNumber <= numPlayers; playerNumber++) {
-        if (playerBalances.containsKey(playerNumber)) {
-            System.out.println("Player " + playerNumber + ": $" + playerBalances.get(playerNumber));
-        } 
-    }
 
+    System.out.println("\n--- Player Balances after Round " + rounds + " ---");
+
+    playerBalances.entrySet().stream().sorted(Map.Entry.<Integer, Integer>comparingByValue().reversed()) // sort descending by balance
+    .forEach(entry -> {
+        System.out.printf("Player %2d: $%,4d%n", entry.getKey(), entry.getValue());    });
     System.out.println("------------------------\n");
 }}
 
