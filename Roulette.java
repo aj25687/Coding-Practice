@@ -1,7 +1,7 @@
 /*
  * Roulette Wheel
  * 
- * @version 4-22-25
+ * @version 10-30-25
  * @author AvantikaJain
  * 
  * Note: inspired by a plane ride to orlando
@@ -81,7 +81,6 @@ import java.lang.Math;
     }}
     System.out.println();
     betResult();
-    //TODO make this based on who has the most money
 
     System.out.println("\n--- Player Balances after Round " + rounds + " ---");
 
