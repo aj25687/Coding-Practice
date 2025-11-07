@@ -29,6 +29,7 @@ public class Ceaser {
                         newPhrase += alphabet[targetIndex];
                     }
                     System.out.println(newPhrase);
-                }
+                }            
+                scan.close();
             }
         }
