@@ -8,9 +8,7 @@ public class Ceaser {
         for(int i = 0; i<numberOfTestCases; i++){
             int shift = scan.nextInt();
             scan.nextLine();
-            while(shift>=26){
-                shift = shift-26;
-            }
+            shift = ((shift % 26) + 26) % 26;
             String [] alphabet = new String[27];
             String [] shifted = new String[27];
             String alpha = " abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz";
@@ -27,6 +25,7 @@ public class Ceaser {
                         for (int m = 0; m < 27; m++) {
                             if (shifted[m].equals(targetLetter)) { // Use .equals() for string comparison
                             targetIndex = m; // Return the index if found
+                            break;
                             }
                         }
                         newPhrase += alphabet[targetIndex];
