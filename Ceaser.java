@@ -8,6 +8,9 @@ public class Ceaser {
         for(int i = 0; i<numberOfTestCases; i++){
             int shift = scan.nextInt();
             scan.nextLine();
+            if(shift>=26){
+                shift = shift-26;
+            }
             String [] alphabet = new String[27];
             String [] shifted = new String[27];
             String alpha = " abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz";
