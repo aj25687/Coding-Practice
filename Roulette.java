@@ -90,6 +90,14 @@ import java.lang.Math;
     System.out.println("------------------------\n");
 }}
 
+public static void printBoard(){
+
+    System.out.println("[3][6][9][][][][][][][][][]");
+    System.out.println("[2][5][8][][][][][][][][][]");
+    System.out.println("[1][4][7][][][][][][][][][]");
+
+} 
+
 private static void initializePlayers(int numPlayers, int startMoney) {
     for (int i = 1; i <= numPlayers; i++) {
         playerBalances.put(i, startMoney);
