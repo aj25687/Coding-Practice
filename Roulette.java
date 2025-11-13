@@ -52,9 +52,8 @@ import java.lang.Math;
     System.out.print("How much money should everyone start with? ");
     int startMoney = scan.nextInt();
     scan.nextLine();
-    System.out.println("Types of bets: \n1: Straight Bet\n2: Split Bet\n3: Street Bet\n4: Line Bet\n5: Corner Bet \n6: Double Street Bet");
-    System.out.println("7: Basket Bet\n8: First Four\n9: Top line\n10: Low bet \n11: High Bet\n12: Red/Black Bet\n13: Even/Odd bet\n14: Dozen \n15: Column Bet\n16: Snake Bet");
-
+    printBoardAndBet();
+    
     initializePlayers(numPlayers, startMoney); // Initialize balances
 
     int rounds = 0;
@@ -90,12 +89,23 @@ import java.lang.Math;
     System.out.println("------------------------\n");
 }}
 
-public static void printBoard(){
+public static void printBoardAndBet(){
 
-    System.out.println("[3][6][9][][][][][][][][][]");
-    System.out.println("[2][5][8][][][][][][][][][]");
-    System.out.println("[1][4][7][][][][][][][][][]");
-
+    System.out.println("(00)[3][6][9][12][15][18][21][24][27][30][33][36]");
+    System.out.println("  X [2][5][8][11][14][17][20][23][26][29][32][35]");
+    System.out.println("( 0)[1][4][7][10][13][16][19][22][25][28][31][34]");
+    System.out.println("    [   1st 12  ][     2st 12   ][     3st 12   ]");
+    System.out.println(
+    "\n\nTypes of bets:\n" +
+    "\t1:  Straight Bet\t9:Top Line\n" +
+    "\t2:  Split Bet\t\t10: Low Bet\n" +
+    "\t3:  Street Bet\t\t11: High Bet\n" +
+    "\t4:  Line Bet\t\t12: Red/Black Bet\n" +
+    "\t5:  Corner Bet\t\t13: Even/Odd Bet\n" +
+    "\t6:  Double Street Bet\t14: Dozen Bet\n" +
+    "\t7:  Basket Bet\t\t15: Column Bet\n" +
+    "\t8:  First Four\t\t16: Snake Bet"
+);
 } 
 
 private static void initializePlayers(int numPlayers, int startMoney) {
