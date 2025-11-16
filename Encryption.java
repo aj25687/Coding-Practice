@@ -58,3 +58,28 @@ public class Encryption {
         scan.close();
     }
 }
+
+
+
+/*
+ 
+2
+ENCRYPT
+aqswdefrgthyjukilopmnbvcxz
+2
+brady
+qoawx
+almostmaine
+ayjkpmjagud
+DECRYPT
+aqswdefrgthyjukilopmnbvcxz
+2
+qoawx
+ayjkpmjagud
+  
+
+total test case
+encrypt/decrypt
+key
+inner test case
+ */

@@ -64,19 +64,25 @@ import java.lang.Math;
             playerBetAmount.put(i, 0);
     }
     for (int i = 1; i <= numPlayers; i++) {
-        System.out.print("----------------\n What type of bet would player " + i + " like to place?");
+        System.out.print("----------------\n What type of bet would player " + i + " like to place?\nEnter 0 to skip turn and 17 for the board/bet options: ");
+
         int betType = scan.nextInt(); scan.nextLine();
-       
-        if(betType>16 || betType<1){
-            if(betType == 0){
-                System.out.println("Turn Skipped.");
-            }else{
-            System.out.println("Not a valid bet! Turn Skipped.");
-            }
+        if(betType == 0){
+            System.out.println("Turn Skipped");
         }else{
-        System.out.print("How much money are you betting? ");
-        int betAmount = scan.nextInt(); scan.nextLine();
-        typeOfBet(scan, betType, i, betAmount);
+            while(betType<1||betType>16){
+                if(betType == 17){
+                    printBoardAndBet();
+                }else{
+                    System.out.println("Enter a valid bet number.");
+                }
+                System.out.print("What type of bet would player " + i + " like to place?");
+                betType = scan.nextInt(); scan.nextLine();
+            }
+            
+            System.out.print("How much money are you betting? ");
+            int betAmount = scan.nextInt(); scan.nextLine();
+            typeOfBet(scan, betType, i, betAmount);
     }}
     System.out.println();
     betResult();
@@ -89,6 +95,9 @@ import java.lang.Math;
     System.out.println("------------------------\n");
 }}
 
+public static void checkFunds(){
+    
+}
 public static void printBoardAndBet(){
 
     System.out.println("(00)[3][6][9][12][15][18][21][24][27][30][33][36]");
@@ -118,7 +127,7 @@ private static void initializePlayers(int numPlayers, int startMoney) {
 
 public static void betResult() {
     Random random = new Random();
-    int num = random.nextInt(37);  // Spin the wheel (numbers 0-36)
+    int num = random.nextInt(38);  // Spin the wheel (numbers 0-38)
     String wheel;
     if(num == 37){
         wheel = "00";
@@ -314,14 +323,13 @@ private static void typeOfBet(Scanner scan, int betType, int playerNumber, int b
 
     switch (betType) {
         case 1: // Straight
-            System.out.println("What number? ");
+            System.out.println("What number? Enter 37 for 00 ");
             num1 = scan.nextInt(); scan.nextLine();
-            if (num1 >= 0 && num1 <= 36) {
-                playerBets.put(betType, String.valueOf(num1));
-                System.out.println("Valid Bet.");
-            } else {
+            while (!(num1 >= 0 && num1 <= 37)) {
                 System.out.println("Invalid Bet. Turn skipped for player " + playerNumber);
-            }
+            } 
+            playerBets.put(betType, String.valueOf(num1));
+            System.out.println("Valid Bet.");
             break;
 
         case 2: // Split
@@ -442,12 +450,12 @@ private static void typeOfBet(Scanner scan, int betType, int playerNumber, int b
 
         case 13: // Even or Odd
             System.out.println("Even or Odd? (e/o)");
-            char parity = scan.next().charAt(0);
-            if (parity == 'e' ) {
+            char oddOrEven = scan.next().charAt(0);
+            if (oddOrEven == 'e' ) {
                 playerBets.put(betType, "2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36");
                 System.out.println("Valid Bet.");
             }else{
-                if(parity =='o'){
+                if(oddOrEven =='o'){
                     playerBets.put(betType, "1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35");
 
                 }else{
