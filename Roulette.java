@@ -70,7 +70,7 @@ import java.lang.Math;
         if(betType == 0){
             System.out.println("Turn Skipped");
         }else{
-            while(betType<1||betType>16){
+            if(betType<1||betType>16){
                 if(betType == 17){
                     printBoardAndBet();
                 }else{
