@@ -25,7 +25,7 @@ public class AmericanRoulette {
         initializePlayers(numPlayers, startMoney); // Initialize balances
 
         int rounds = 0;
-        for (;;) {
+        do{
             rounds++;
             // clear bets for round
             for (int i = 1; i <= numPlayers; i++) {
@@ -69,7 +69,7 @@ public class AmericanRoulette {
                         System.out.printf("Player %2d: $%,8d%n", entry.getKey(), entry.getValue());
                     });
             System.out.println("------------------------\n");
-        }
+        }while(totalFunds(playerBalances)>0);
     }
 
     private static void initializePlayers(int numPlayersLocal, int startMoney) {
@@ -236,6 +236,14 @@ public class AmericanRoulette {
                         "\t8:  First Four\t\t16: Snake Bet"
         );
     }
+
+    private static int totalFunds(HashMap<Integer, Integer> funds) {
+    int total = 0;
+    for (int value : funds.values()) {
+        total += value;
+    }
+    return total;
+}
 
     private static void typeOfBet(Scanner scan, int betType, int playerNumber, int betAmount) {
         int[] streetOptions = {1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31, 34};
