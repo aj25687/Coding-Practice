@@ -53,10 +53,15 @@ public class AmericanRoulette {
                         scan.nextLine();
                     }
 
-                    System.out.print("How much money are you betting? ");
-                    int betAmount = scan.nextInt();
+                    System.out.print("How much money are you betting? Enter \"cash\" to cash out");
+                    String responce = scan.nextLine();
+                    if(responce.equals("cash")){
+                        Cashout(scan);
+                    }else{
+                    int betAmount = Integer.parseInt(responce);
                     scan.nextLine();
                     typeOfBet(scan, betType, i, betAmount);
+                    }
                 }
             }
             System.out.println();
@@ -70,6 +75,15 @@ public class AmericanRoulette {
                     });
             System.out.println("------------------------\n");
         }while(totalFunds(playerBalances)>0);
+        System.out.println("Everyone has gone backrupt!");
+    }
+
+    private static void Cashout(Scanner scan) {
+        System.out.println("Are you sure you want to cashout? You have $" + temp + "currently in your balance. ");
+        String userAnswer = scan.nextLine();
+        if(userAnswer.equals("yes")){
+            System.out.println("You cashed out with $"+temp+" and made $"+temp2);
+        }
     }
 
     private static void initializePlayers(int numPlayersLocal, int startMoney) {
