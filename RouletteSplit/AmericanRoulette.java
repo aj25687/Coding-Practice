@@ -85,7 +85,11 @@ System.out.println("Are you sure you want to cashout? You have $" + currentBalan
     String userAnswer = scan.nextLine();
 
     if (userAnswer.equalsIgnoreCase("yes")) {
+        if(profit<0){
+            System.out.println("You cashed out with $" + currentBalance + " and lost $" + profit*-1 + ".");
+        }else{
         System.out.println("You cashed out with $" + currentBalance + " and made $" + profit + ".");
+        }
     }
 }
 
