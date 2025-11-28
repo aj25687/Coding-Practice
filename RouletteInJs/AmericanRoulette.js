@@ -1,310 +1,300 @@
-// American Roulette rewrite in JavaScript (Node.js)
+// american.js
+// Note: uses readline-sync through the main caller (passed in)
 
-const readline = require("readline");
-
-function ask(question) {
-    return new Promise(resolve => rl.question(question, answer => resolve(answer)));
+function formatBoardAndBets() {
+  console.log('(00)[3][6][9][12][15][18][21][24][27][30][33][36]');
+  console.log('  X [2][5][8][11][14][17][20][23][26][29][32][35]');
+  console.log('( 0)[1][4][7][10][13][16][19][22][25][28][31][34]');
+  console.log('    [   1st 12  ][     2nd 12   ][     3rd 12   ]');
+  console.log('\nTypes of bets:');
+  console.log('\t1:  Straight Bet\t9:Top Line');
+  console.log('\t2:  Split Bet\t\t10: Low Bet');
+  console.log('\t3:  Street Bet\t\t11: High Bet');
+  console.log('\t4:  Line Bet\t\t12: Red/Black Bet');
+  console.log('\t5:  Corner Bet\t\t13: Even/Odd Bet');
+  console.log('\t6:  Double Street Bet\t14: Dozen Bet');
+  console.log('\t7:  Basket Bet\t\t15: Column Bet');
+  console.log('\t8:  First Four\t\t16: Snake Bet');
 }
 
-const rl = readline.createInterface({
-    input: process.stdin,
-    output: process.stdout
-});
-
-let playerBalances = {};
-let playerBetAmount = {};
-let playerBetMap = {};
-let numPlayers = 0;
-
-async function BettingRoulette() {
-
-    numPlayers = parseInt(await ask("Enter number of players: "));
-    let startMoney = parseInt(await ask("How much money should everyone start with? "));
-
-    printBoardAndBet();
-    initializePlayers(startMoney);
-
-    let rounds = 0;
-
-    while (totalFunds() > 0) {
-        rounds++;
-
-        // reset bets
-        for (let i = 1; i <= numPlayers; i++) {
-            playerBetMap[i] = {};
-            playerBetAmount[i] = 0;
-        }
-
-        // betting loop
-        for (let i = 1; i <= numPlayers; i++) {
-            let betType = await ask(
-                `----------------\nWhat type of bet would player ${i} like to place?\nEnter 0 to skip turn and 17 to view the board: `
-            );
-            betType = betType.trim();
-
-            if (betType === "0") {
-                console.log("Turn Skipped");
-                continue;
-            }
-
-            betType = parseInt(betType);
-
-            if (betType === 17) {
-                printBoardAndBet();
-                betType = parseInt(await ask("Enter bet type: "));
-            }
-
-            if (betType < 1 || betType > 16) {
-                console.log("Invalid bet.");
-                continue;
-            }
-
-            let betInput = await ask(`How much money are you betting? Enter "cash" to cash out: `);
-
-            if (betInput.toLowerCase() === "cash") {
-                await Cashout(i, startMoney);
-                continue;
-            }
-
-            let betAmount = parseInt(betInput);
-            await typeOfBet(betType, i, betAmount);
-        }
-
-        console.log("");
-        await betResult();
-
-        console.log(`\n--- Player Balances after Round ${rounds} ---`);
-        let sorted = Object.entries(playerBalances)
-            .sort((a, b) => b[1] - a[1]);
-
-        sorted.forEach(([player, money]) => {
-            console.log(`Player ${player}: $${money}`);
-        });
-
-        console.log("------------------------\n");
-    }
-
-    console.log("Everyone is bankrupt!");
-    rl.close();
+function totalFunds(fundsMap) {
+  // fundsMap: plain object or Map-like. We'll assume object with numeric keys
+  let total = 0;
+  for (const key of Object.keys(fundsMap)) {
+    const val = fundsMap[key];
+    if (typeof val === 'number') total += val;
+  }
+  return total;
 }
 
-// ------------------------------
-// INIT
-// ------------------------------
+function play(rl) {
+  console.log('\n--- American-style (Casino) Roulette ---');
+  const numPlayers = rl.questionInt('Enter number of players: ');
+  const startMoney = rl.questionInt('How much money should everyone start with? ');
+  formatBoardAndBets();
 
-function initializePlayers(startMoney) {
+  // state
+  const balances = {}; // player -> balance
+  const betAmounts = {}; // player -> stake
+  const betMaps = {}; // player -> { betType: betValueString, ... }
+
+  // initialize
+  for (let i = 1; i <= numPlayers; i++) {
+    balances[i] = startMoney;
+    betAmounts[i] = 0;
+    betMaps[i] = {}; // cleared per round
+  }
+
+  let rounds = 0;
+  do {
+    rounds++;
+    // clear bets at start of round
     for (let i = 1; i <= numPlayers; i++) {
-        playerBalances[i] = startMoney;
-        playerBetAmount[i] = 0;
-        playerBetMap[i] = {};
+      betMaps[i] = {};
+      betAmounts[i] = 0;
     }
-}
 
-// ------------------------------
-// CASHOUT
-// ------------------------------
-
-async function Cashout(playerNumber, startMoney) {
-    let current = playerBalances[playerNumber];
-    let profit = current - startMoney;
-
-    let ans = await ask(
-        `Are you sure you want to cashout? You have $${current} currently. (yes/no): `
-    );
-
-    if (ans.toLowerCase() === "yes") {
-        console.log(`You cashed out with $${current} and made $${profit}`);
-        playerBalances[playerNumber] = 0;
-    }
-}
-
-// ------------------------------
-// BOARD
-// ------------------------------
-
-function printBoardAndBet() {
-    console.log(`(00)[3][6][9][12][15][18][21][24][27][30][33][36]`);
-    console.log(`  X [2][5][8][11][14][17][20][23][26][29][32][35]`);
-    console.log(`( 0)[1][4][7][10][13][16][19][22][25][28][31][34]`);
-    console.log("    [   1st 12 ][   2nd 12 ][   3rd 12 ]");
-    console.log(`
-Types of bets:
-1: Straight      9: Top Line
-2: Split        10: Low
-3: Street       11: High
-4: Line         12: Red/Black
-5: Corner       13: Even/Odd
-6: Double St    14: Dozen
-7: Basket       15: Column
-8: First Four   16: Snake`);
-}
-
-// ------------------------------
-// BET TOTAL
-// ------------------------------
-
-function totalFunds() {
-    return Object.values(playerBalances).reduce((a, b) => a + b, 0);
-}
-
-// ------------------------------
-// BET EVALUATION
-// ------------------------------
-
-async function betResult() {
-    let roll = Math.floor(Math.random() * 38);
-    let wheel = roll === 37 ? "00" : String(roll);
-
-    console.log("The winning number is: " + wheel);
-
+    // collect bets
     for (let i = 1; i <= numPlayers; i++) {
-        let bets = playerBetMap[i];
-        let stake = playerBetAmount[i];
+      if (balances[i] <= 0) {
+        console.log(`Player ${i} is bankrupt; skipping.`);
+        continue;
+      }
+      console.log('----------------');
+      let betType = rl.questionInt(
+        `What type of bet would player ${i} like to place? (0 skip, 17 show board/bets): `
+      );
+      if (betType === 0) {
+        console.log('Turn Skipped');
+        continue;
+      }
+      if (betType === 17) {
+        formatBoardAndBets();
+        betType = rl.questionInt(`What type of bet would player ${i} like to place now? `);
+      }
+      if (betType < 1 || betType > 16) {
+        console.log('Invalid bet number; skipping.');
+        continue;
+      }
 
-        for (let [type, val] of Object.entries(bets)) {
-            type = parseInt(type);
-            let nums = val.split(",");
+      const betResp = rl.question(
+        'How much money are you betting? (type "cash" to cash out) '
+      );
+      if (betResp.trim().toLowerCase() === 'cash') {
+        cashout(rl, i, balances, startMoney);
+        continue;
+      }
+      const betAmount = parseInt(betResp, 10);
+      if (Number.isNaN(betAmount) || betAmount <= 0) {
+        console.log('Invalid amount; turn skipped.');
+        continue;
+      }
+      if (betAmount > balances[i]) {
+        console.log('Insufficient funds; turn skipped.');
+        continue;
+      }
 
-            let hit = nums.includes(wheel) || (wheel === "00" && nums.includes("37"));
+      // deduct stake now
+      balances[i] -= betAmount;
+      betAmounts[i] = betAmount;
 
-            // payouts identical to Java
-            let payout = 0;
-
-            if (type === 1) payout = 36;
-            else if (type === 2) payout = 18;
-            else if (type === 3) payout = 12;
-            else if (type === 4) payout = 6;
-            else if (type === 5) payout = 9;
-            else if (type === 6) payout = 6;
-            else if (type === 7) payout = 7;
-            else if (type === 8) payout = 9;
-            else if (type === 9) payout = 7;
-            else if (type >= 10 && type <= 15) payout = 2;
-            else if (type === 16) payout = 12;
-
-            if (hit) {
-                console.log(`Player ${i} wins on bet type ${type}!`);
-                playerBalances[i] += payout * stake;
-            } else {
-                console.log(`Player ${i} loses bet type ${type}.`);
-            }
-        }
+      collectBet(rl, i, betType, betMaps);
     }
+
+    // spin wheel
+    const spin = Math.floor(Math.random() * 38); // 0..37 where 37 == 00
+    const wheel = spin === 37 ? '00' : String(spin);
+    console.log(`\nThe winning number is: ${wheel}`);
+
+    // resolve bets
+    for (let i = 1; i <= numPlayers; i++) {
+      const bets = betMaps[i];
+      if (!bets || Object.keys(bets).length === 0) continue;
+      const stake = betAmounts[i] || 0;
+
+      for (const [typeStr, betValue] of Object.entries(bets)) {
+        const betType = parseInt(typeStr, 10);
+        const numbers = betValue.split(',').map(s => s.trim());
+        // helper: treat "37" as 00
+        const wheelMatch = wheel === '00' ? '37' : wheel;
+
+        if (betType === 1) { // straight
+          if (numbers.includes(wheel) || (wheel === '00' && numbers.includes('37'))) {
+            console.log(`Player ${i} wins on a Straight Bet!`);
+            balances[i] += 36 * stake; // payout returns stake + 35x win; since we already removed stake, add 36*stake
+          } else console.log(`Player ${i} loses on a Straight Bet.`);
+        } else if (betType === 2) { // split
+          if (numbers.includes(wheel) || (wheel === '00' && numbers.includes('37'))) {
+            console.log(`Player ${i} wins on a Split Bet!`);
+            balances[i] += 18 * stake;
+          } else console.log(`Player ${i} loses on a Split Bet.`);
+        } else if (betType === 3) { // street
+          if (numbers.includes(wheel)) {
+            console.log(`Player ${i} wins on a Street Bet!`);
+            balances[i] += 12 * stake;
+          } else console.log(`Player ${i} loses on a Street Bet.`);
+        } else if (betType === 4) { // line
+          if (numbers.includes(wheel)) {
+            console.log(`Player ${i} wins on a Line Bet!`);
+            balances[i] += 6 * stake;
+          } else console.log(`Player ${i} loses on a Line Bet.`);
+        } else if (betType === 5) { // corner
+          if (numbers.includes(wheel)) {
+            console.log(`Player ${i} wins on a Corner Bet!`);
+            balances[i] += 9 * stake;
+          } else console.log(`Player ${i} loses on a Corner Bet.`);
+        } else if (betType === 6) { // double street
+          if (numbers.includes(wheel)) {
+            console.log(`Player ${i} wins on a Double Street Bet!`);
+            balances[i] += 6 * stake;
+          } else console.log(`Player ${i} loses on a Double Street Bet.`);
+        } else if (betType === 7) { // basket
+          if (numbers.includes(wheel) || wheel === '00' && numbers.includes('37')) {
+            console.log(`Player ${i} wins on a Basket Bet!`);
+            balances[i] += 7 * stake;
+          } else console.log(`Player ${i} loses on a Basket Bet.`);
+        } else if (betType === 8) { // first four
+          if (numbers.includes(wheel)) {
+            console.log(`Player ${i} wins on a First Four Bet!`);
+            balances[i] += 9 * stake;
+          } else console.log(`Player ${i} loses on a First Four Bet.`);
+        } else if (betType === 9) { // top line
+          if (numbers.includes(wheel) || wheel === '00' && numbers.includes('37')) {
+            console.log(`Player ${i} wins on a Top Line Bet!`);
+            balances[i] += 7 * stake;
+          } else console.log(`Player ${i} loses on a Top Line Bet.`);
+        } else if (betType >= 10 && betType <= 15) { // outside bets pay 1:1 (we return stake + stake)
+          if (numbers.includes(wheel)) {
+            const name = {10:'Low',11:'High',12:'Red/Black',13:'Even/Odd',14:'Dozen',15:'Column'}[betType];
+            console.log(`Player ${i} wins on an ${name} Bet!`);
+            balances[i] += 2 * stake;
+          } else {
+            console.log(`Player ${i} loses on an Outside Bet.`);
+          }
+        } else if (betType === 16) { // snake
+          if (numbers.includes(wheel)) {
+            console.log(`Player ${i} wins on a Snake Bet!`);
+            balances[i] += 12 * stake;
+          } else console.log(`Player ${i} loses on a Snake Bet.`);
+        }
+      }
+    }
+
+    // print sorted balances
+    console.log(`\n--- Player Balances after Round ${rounds} ---`);
+    const sorted = Object.entries(balances).sort((a,b) => b[1] - a[1]);
+    for (const [player, bal] of sorted) {
+      console.log(`Player ${player}: $${bal.toLocaleString()}`);
+    }
+    console.log('------------------------\n');
+
+  } while (totalFunds(balances) > 0);
+
+  console.log('Everyone has gone bankrupt!');
 }
 
-// ------------------------------
-// TYPE OF BET
-// ------------------------------
+// helpers for american.js
 
-async function typeOfBet(betType, player, betAmount) {
-    if (betAmount > playerBalances[player]) {
-        console.log("Insufficient funds.");
+function collectBet(rl, player, betType, betMaps) {
+  // prompts for specific bet inputs and stores as comma-separated string
+  const askNumber = (prompt) => {
+    const n = rl.questionInt(prompt);
+    return String(n);
+  };
+
+  const pm = betMaps[player];
+
+  switch (betType) {
+    case 1: // straight
+      const n = rl.questionInt('What number? Enter 37 for 00: ');
+      if (n < 0 || n > 37) {
+        console.log('Invalid number - skipped.');
         return;
-    }
+      }
+      pm[betType] = String(n);
+      break;
+    case 2: // split
+      const a = askNumber('Enter first number: ');
+      const b = askNumber('Enter second number: ');
+      pm[betType] = `${a},${b}`;
+      break;
+    case 3: // street
+      const s = askNumber('Enter smallest number in the row: ');
+      pm[betType] = `${s},${Number(s)+1},${Number(s)+2}`;
+      break;
+    case 4: // line
+      const l = askNumber('Enter starting number of the line bet: ');
+      pm[betType] = `${l},${Number(l)+1},${Number(l)+2},${Number(l)+3},${Number(l)+4},${Number(l)+5}`;
+      break;
+    case 5: // corner
+      const c = askNumber('Enter top-left number of the square: ');
+      pm[betType] = `${c},${Number(c)+1},${Number(c)+3},${Number(c)+4}`;
+      break;
+    case 6: // double street
+      const ds = askNumber('Enter smallest number of the first row: ');
+      pm[betType] = `${ds},${Number(ds)+1},${Number(ds)+2},${Number(ds)+3},${Number(ds)+4},${Number(ds)+5}`;
+      break;
+    case 7: pm[betType] = '0,1,2,3,37'; break; // basket (37 -> 00)
+    case 8: pm[betType] = '0,1,2,3'; break;
+    case 9: pm[betType] = '0,1,2,3,37'; break;
+    case 10: pm[betType] = '1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18'; break;
+    case 11: pm[betType] = '19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36'; break;
+    case 12:
+      {
+        const color = rl.question('Red or Black? (r/b): ').toLowerCase();
+        if (color === 'r') pm[betType] = '32,19,21,25,34,27,36,30,23,5,16,1,14,9,18,7,12,3';
+        else if (color === 'b') pm[betType] = '15,4,2,17,6,13,11,8,10,24,33,20,31,22,29,28,35,26';
+        else { console.log('Invalid color; skipped.'); }
+      }
+      break;
+    case 13:
+      {
+        const p = rl.question('Even or Odd? (e/o): ').toLowerCase();
+        if (p === 'e') pm[betType] = '2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36';
+        else if (p === 'o') pm[betType] = '1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35';
+        else console.log('Invalid choice; skipped.');
+      }
+      break;
+    case 14:
+      {
+        const d = rl.questionInt('Choose Dozen: 1 (1-12), 2 (13-24), 3 (25-36): ');
+        if (d === 1) pm[betType] = '1,2,3,4,5,6,7,8,9,10,11,12';
+        else if (d === 2) pm[betType] = '13,14,15,16,17,18,19,20,21,22,23,24';
+        else if (d === 3) pm[betType] = '25,26,27,28,29,30,31,32,33,34,35,36';
+        else console.log('Invalid dozen; skipped.');
+      }
+      break;
+    case 15:
+      {
+        const col = rl.questionInt('Choose Column: 1, 2, or 3: ');
+        if (col === 1) pm[betType] = '1,4,7,10,13,16,19,22,25,28,31,34';
+        else if (col === 2) pm[betType] = '2,5,8,11,14,17,20,23,26,29,32,35';
+        else if (col === 3) pm[betType] = '3,6,9,12,15,18,21,24,27,30,33,36';
+        else console.log('Invalid column; skipped.');
+      }
+      break;
+    case 16:
+      pm[betType] = '1,5,9,12,14,16,19,23,27,30,32,34';
+      break;
+    default:
+      console.log('Invalid bet type; skipped.');
+  }
 
-    playerBalances[player] -= betAmount;
-    playerBetAmount[player] = betAmount;
-    let bets = playerBetMap[player];
-
-    function askNum(msg) {
-        return ask(msg).then(n => parseInt(n));
-    }
-
-    let num1, num2;
-
-    switch (betType) {
-        case 1: // straight
-            num1 = await askNum("What number? Enter 37 for 00: ");
-            if (num1 < 0 || num1 > 37) return console.log("Invalid");
-            bets[1] = String(num1);
-            break;
-
-        case 2: // split
-            num1 = await askNum("First number: ");
-            num2 = await askNum("Second number: ");
-            if (Math.abs(num1 - num2) === 1 || Math.abs(num1 - num2) === 3)
-                bets[2] = `${num1},${num2}`;
-            else console.log("Invalid Split");
-            break;
-
-        case 3:
-            num1 = await askNum("Smallest number of street: ");
-            bets[3] = `${num1},${num1 + 1},${num1 + 2}`;
-            break;
-
-        case 4:
-            num1 = await askNum("Starting line number: ");
-            bets[4] = `${num1},${num1+1},${num1+2},${num1+3},${num1+4},${num1+5}`;
-            break;
-
-        case 5:
-            num1 = await askNum("Corner top-left: ");
-            bets[5] = `${num1},${num1+1},${num1+3},${num1+4}`;
-            break;
-
-        case 6:
-            num1 = await askNum("Smallest num: ");
-            bets[6] = `${num1},${num1+1},${num1+2},${num1+3},${num1+4},${num1+5}`;
-            break;
-
-        case 7:
-            bets[7] = "0,1,2,3,37";
-            break;
-
-        case 8:
-            bets[8] = "0,1,2,3";
-            break;
-
-        case 9:
-            bets[9] = "0,1,2,3,37";
-            break;
-
-        case 10:
-            bets[10] = Array.from({ length: 18 }, (_, i) => i + 1).join(",");
-            break;
-
-        case 11:
-            bets[11] = Array.from({ length: 18 }, (_, i) => i + 19).join(",");
-            break;
-
-        case 12:
-            let col = (await ask("Red or Black? (r/b): ")).trim();
-            bets[12] = col === "r"
-                ? "32,19,21,25,34,27,36,30,23,5,16,1,14,9,18,7,12,3"
-                : "15,4,2,17,6,13,11,8,10,24,33,20,31,22,29,28,35,26";
-            break;
-
-        case 13:
-            let eo = (await ask("Even or Odd? (e/o): ")).trim();
-            bets[13] = eo === "e"
-                ? Array.from({ length: 18 }, (_, i) => (i+1)*2).join(",")
-                : Array.from({ length: 18 }, (_, i) => (i*2+1)).join(",");
-            break;
-
-        case 14:
-            let dozen = parseInt(await ask("Dozen (1-3): "));
-            if (dozen === 1)
-                bets[14] = Array.from({ length: 12 }, (_, i) => i + 1).join(",");
-            else if (dozen === 2)
-                bets[14] = Array.from({ length: 12 }, (_, i) => i + 13).join(",");
-            else
-                bets[14] = Array.from({ length: 12 }, (_, i) => i + 25).join(",");
-            break;
-
-        case 15:
-            let colBet = parseInt(await ask("Column (1-3): "));
-            if (colBet === 1)
-                bets[15] = "1,4,7,10,13,16,19,22,25,28,31,34";
-            else if (colBet === 2)
-                bets[15] = "2,5,8,11,14,17,20,23,26,29,32,35";
-            else
-                bets[15] = "3,6,9,12,15,18,21,24,27,30,33,36";
-            break;
-
-        case 16:
-            bets[16] = "1,5,9,12,14,16,19,23,27,30,32,34";
-            break;
-    }
-
-    console.log("Valid bet. Turn complete.");
+  console.log('Turn Complete');
 }
+
+function cashout(rl, playerNumber, balances, startMoney) {
+  const currentBalance = balances[playerNumber] ?? 0;
+  const profit = currentBalance - startMoney;
+  console.log(`Are you sure you want to cash out? You have $${currentBalance} currently in your balance.`);
+  const ans = rl.question('Confirm (yes/no): ');
+  if (ans.trim().toLowerCase() === 'yes') {
+    console.log(`You cashed out with $${currentBalance} and made $${profit}.`);
+    // set player to 0 to remove them from future betting (simulate leaving table)
+    balances[playerNumber] = 0;
+  } else {
+    console.log('Cashout cancelled.');
+  }
+}
+
+module.exports = { play };
