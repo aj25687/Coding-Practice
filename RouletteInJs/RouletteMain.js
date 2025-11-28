@@ -1,10 +1,10 @@
 // main.js
 import rl, { questionInt } from 'readline-sync';
 
-import { play } from './RussianRoulette';
-import { play as _play } from './FortuneRoulette';
-import { play as __play } from './RussianRouletteMulti';
-import { play as ___play } from './AmericanRoulette';
+import { play } from './RussianRoulette.js';
+import { play as _play } from './FortuneRoulette.js';
+import { play as __play } from './RussianRouletteMulti.js';
+import { play as ___play } from './AmericanRoulette.js';
 
 function main() {
   console.log('\fRoulette Options:\n1) Classic Russian Roulette\n2) Fortune-Style\n3) Multiplayer Russian Roulette\n4) Casino (American) - Style Roulette\n0) Exit');
