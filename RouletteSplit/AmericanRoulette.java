@@ -34,7 +34,7 @@ public class AmericanRoulette {
             }
 
             for (int i = 1; i <= numPlayers; i++) {
-                System.out.print("----------------\n What type of bet would player " + i + " like to place?\nEnter 0 to skip turn and 17 for the board/bet options: ");
+                System.out.print("----------------\nWhat type of bet would player " + i + " like to place?\nEnter 0 to skip turn and 17 for the board/bet options: ");
 
                 int betType = scan.nextInt();
                 scan.nextLine();
@@ -53,13 +53,12 @@ public class AmericanRoulette {
                         scan.nextLine();
                     }
 
-                    System.out.print("How much money are you betting? Enter \"cash\" to cash out");
+                    System.out.print("How much money are you betting? Enter \"cash\" to cash out: ");
                     String responce = scan.nextLine();
-                    if(responce.equals("cash")){
-                        Cashout(scan);
+                    if(responce.compareToIgnoreCase("cash")==0){
+                        Cashout(scan, i, startMoney);
                     }else{
                     int betAmount = Integer.parseInt(responce);
-                    scan.nextLine();
                     typeOfBet(scan, betType, i, betAmount);
                     }
                 }
@@ -74,17 +73,21 @@ public class AmericanRoulette {
                         System.out.printf("Player %2d: $%,8d%n", entry.getKey(), entry.getValue());
                     });
             System.out.println("------------------------\n");
-        }while(totalFunds(playerBalances)>0);
+        }while(playerBalances.values().stream().anyMatch(b -> b > 0));
         System.out.println("Everyone has gone backrupt!");
     }
 
-    private static void Cashout(Scanner scan) {
-        System.out.println("Are you sure you want to cashout? You have $" + temp + "currently in your balance. ");
-        String userAnswer = scan.nextLine();
-        if(userAnswer.equals("yes")){
-            System.out.println("You cashed out with $"+temp+" and made $"+temp2);
-        }
+    private static void Cashout(Scanner scan, int playerNumber, int startMoney) {
+    int currentBalance = playerBalances.get(playerNumber);
+    int profit = currentBalance - startMoney;
+
+System.out.println("Are you sure you want to cashout? You have $" + currentBalance + " currently in your balance.");
+    String userAnswer = scan.nextLine();
+
+    if (userAnswer.equalsIgnoreCase("yes")) {
+        System.out.println("You cashed out with $" + currentBalance + " and made $" + profit + ".");
     }
+}
 
     private static void initializePlayers(int numPlayersLocal, int startMoney) {
         for (int i = 1; i <= numPlayersLocal; i++) {
@@ -250,14 +253,6 @@ public class AmericanRoulette {
                         "\t8:  First Four\t\t16: Snake Bet"
         );
     }
-
-    private static int totalFunds(HashMap<Integer, Integer> funds) {
-    int total = 0;
-    for (int value : funds.values()) {
-        total += value;
-    }
-    return total;
-}
 
     private static void typeOfBet(Scanner scan, int betType, int playerNumber, int betAmount) {
         int[] streetOptions = {1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31, 34};
