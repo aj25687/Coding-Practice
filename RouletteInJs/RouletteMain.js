@@ -1,16 +1,16 @@
 // main.js
-const rl = require('readline-sync');
+import rl, { questionInt } from 'readline-sync';
 
-const Classic = require('./classic');
-const Fortune = require('./fortune');
-const Multiplayer = require('./multiplayer');
-const American = require('./american');
+import { play } from './RussianRoulette';
+import { play as _play } from './FortuneRoulette';
+import { play as __play } from './RussianRouletteMulti';
+import { play as ___play } from './AmericanRoulette';
 
 function main() {
   console.log('\fRoulette Options:\n1) Classic Russian Roulette\n2) Fortune-Style\n3) Multiplayer Russian Roulette\n4) Casino (American) - Style Roulette\n0) Exit');
 
   while (true) {
-    const choice = rl.questionInt('What will you choose? ');
+    const choice = questionInt('What will you choose? ');
     console.log();
 
     switch (choice) {
@@ -18,16 +18,16 @@ function main() {
         console.log('Exiting. Goodbye.');
         process.exit(0);
       case 1:
-        Classic.play(rl);
+        play(rl);
         break;
       case 2:
-        Fortune.play(rl);
+        _play(rl);
         break;
       case 3:
-        Multiplayer.play(rl);
+        __play(rl);
         break;
       case 4:
-        American.play(rl);
+        ___play(rl);
         break;
       default:
         console.log('Invalid choice. Try again.');
