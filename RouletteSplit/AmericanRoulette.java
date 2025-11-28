@@ -34,6 +34,10 @@ public class AmericanRoulette {
             }
 
             for (int i = 1; i <= numPlayers; i++) {
+                 if (playerBalances.getOrDefault(i, 0) <= 0) {
+                    System.out.println("Player " + i + " is bankrupt. Skipping their turn.");
+                    continue;
+                }
                 System.out.print("----------------\nWhat type of bet would player " + i + " like to place?\nEnter 0 to skip turn and 17 for the board/bet options: ");
 
                 int betType = scan.nextInt();
