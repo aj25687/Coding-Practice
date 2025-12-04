@@ -56,6 +56,7 @@ function play(rl) {
 
     // collect bets
     for (let i = 1; i <= numPlayers; i++) {
+        
       if (balances[i] <= 0) {
         console.log(`Player ${i} is bankrupt; skipping.`);
         continue;
@@ -77,12 +78,22 @@ function play(rl) {
         continue;
       }
 
-      const betResp = rl.question(
-        'How much money are you betting? (type "cash" to cash out) '
-      );
+      let betResp = rl.question('How much money are you betting? (type "cash" to cash out) ');
       if (betResp.trim().toLowerCase() === 'cash') {
         cashout(rl, i, balances, startMoney);
         continue;
+      }
+      if(Number(betResp)>balances[i]/2){
+        const betCheck = rl.question('This bet is more than half of the money you have. Are you sure? (y/n)');
+            if(betCheck.trim().toLowerCase() === 'y'){
+                continue;
+            }else{
+                betResp = rl.question('How much money are you betting? (type "cash" to cash out) ');
+                if (betResp.trim().toLowerCase() === 'cash') {
+                    cashout(rl, i, balances, startMoney);
+                    continue;
+                }
+            }
       }
       const betAmount = parseInt(betResp, 10);
       if (Number.isNaN(betAmount) || betAmount <= 0) {
