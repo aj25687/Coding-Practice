@@ -32,7 +32,7 @@ public class AmericanRoulette {
                 playerBetMap.put(i, new HashMap<>());
                 playerBetAmount.put(i, 0);
             }
-
+            
             for (int i = 1; i <= numPlayers; i++) {
                  if (playerBalances.getOrDefault(i, 0) <= 0) {
                     System.out.println("Player " + i + " is bankrupt. Skipping their turn.");
