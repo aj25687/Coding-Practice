@@ -25,6 +25,7 @@ public class DayOne {
             }
             if(pos == 0){
                 counter ++;
+                System.out.println(counter);
             }
         }
     }
