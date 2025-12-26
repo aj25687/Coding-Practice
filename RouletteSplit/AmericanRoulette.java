@@ -13,7 +13,7 @@ public class AmericanRoulette {
     private static HashMap<Integer, HashMap<Integer, String>> playerBetMap = new HashMap<>();
 
     public static void BettingRoulette(Scanner scan) {
-        System.out.print("Enter number of players: ");
+        System.out.print("WELCOME TO LAS VEGAS!/nEnter number of players: ");
         numPlayers = scan.nextInt();
         scan.nextLine(); // Consume newline
 
