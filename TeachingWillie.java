@@ -37,7 +37,20 @@ public class TeachingWillie
         }
 
         //programiz.com or smth like that 
-
+        int x = 10;
+        int y = 4;
+        int z = 6;
+        if(x>=y){
+            int temp = y;
+            y = x;
+            x = temp;
+        }
+        if(y>=z){
+            int temp = z;
+            z = y;
+            y = temp;
+        }
+        System.out.println(x+" "+y+" "+z);
 
 
     }

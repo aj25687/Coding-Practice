@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "TeachingWillie",
+            "request": "launch",
+            "mainClass": "TeachingWillie",
+            "projectName": "Fun-Stuff_89de7d61"
+        },
+        {
+            "type": "java",
             "name": "DayOne",
             "request": "launch",
             "mainClass": "adventOfCode.DayOne",
