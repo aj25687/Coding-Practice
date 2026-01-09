@@ -1,4 +1,4 @@
-package RouletteSplit;
+package Roulette.RouletteSplit;
 
 public class RouletteMain {
     public static void main(String[] args) {

@@ -1,4 +1,4 @@
-package RouletteSplit;
+package Roulette.RouletteSplit;
 
 import java.util.Random;
 import java.util.Scanner;
