@@ -1,5 +1,4 @@
 package codequest;
-
 import java.util.Scanner;
 import java.util.Arrays;
 
@@ -26,13 +25,13 @@ public class anagram {
             Arrays.sort(word1);
             Arrays.sort(word2);
             int counter = 0;
-            for(int l = 0; l<word1.length(); l++){
-                if(word1[l].equals(word2[l]){
-                    counter++
+            for(int l = 0; l<word1.length; l++){
+                if(word1[l].equals(word2[l])){
+                    counter++;
                 }
             }
             
-            if(counter=word1.length && !words[0].equals(words[1])){
+            if(counter==word1.length && !words[0].equals(words[1])){
                 System.out.println(words[0]+"|"+words[1]+" = ANAGRAM");
             }else{
                 System.out.println(words[0]+"|"+words[1]+" = NOT AN ANAGRAM");
