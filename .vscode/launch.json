@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "DidWeCalculateCorrectly",
+            "request": "launch",
+            "mainClass": "codequest.DidWeCalculateCorrectly",
+            "projectName": "Fun-Stuff_89de7d61"
+        },
+        {
+            "type": "java",
             "name": "anagram",
             "request": "launch",
             "mainClass": "codequest.anagram",

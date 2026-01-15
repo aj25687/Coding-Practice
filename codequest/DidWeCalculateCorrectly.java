@@ -12,6 +12,10 @@ public class DidWeCalculateCorrectly {
           String [] equations = new String[expr.length()];
           for(int j = 0; j<expr.length();j++){
             equations[i] = expr.substring(j, j+1);
+            if((equations[i] == "0" || equations[i] == "1" || equations[i] == "2"|| equations[i] == "3"|| equations[i] == "4"|| equations[i] == "5"|| equations[i] == "6"|| equations[i] == "7"|| equations[i] == "8"|| equations[i] == "9")
+            || ((equations[i-1] == "0" || equations[i-1] == "1" || equations[i-1] == "2"|| equations[i-1] == "3"|| equations[i-1] == "4"|| equations[i-1] == "5"|| equations[i-1] == "6"|| equations[i-1] == "7"|| equations[i-1] == "8"|| equations[i-1] == "9"))){
+              
+            }
           }
           
         }
