@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "IsItHotInHere",
+            "request": "launch",
+            "mainClass": "codequest.IsItHotInHere",
+            "projectName": "Fun-Stuff_89de7d61"
+        },
+        {
+            "type": "java",
             "name": "GrainsOfSand",
             "request": "launch",
             "mainClass": "codequest.GrainsOfSand",
