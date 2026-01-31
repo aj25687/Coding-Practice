@@ -15,9 +15,9 @@ public class AirTerminatorControl {
             boolean high = false;
             if(data[0].equals("FALSE")){
                 for(int j = 0; j<numDataPoints; j++){
-                    String dataString = scan.nextLine();
-                    int hour = Integer.parseInt(dataString.substring(0,2))*60;
-                    int min = Integer.parseInt(dataString.substring(3));
+                    String dataString = scan.nextLine().trim();
+                    int hour = Integer.parseInt(dataString.substring(0,2).trim())*60;
+                    int min = Integer.parseInt(dataString.substring(3,5).trim());
                     datapoints[j] = hour+min;
                 }
                 if(numDataPoints>=36){

@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "GrainsOfSand",
+            "request": "launch",
+            "mainClass": "codequest.GrainsOfSand",
+            "projectName": "Fun-Stuff_89de7d61"
+        },
+        {
+            "type": "java",
             "name": "AirTerminatorControl",
             "request": "launch",
             "mainClass": "codequest.AirTerminatorControl",
