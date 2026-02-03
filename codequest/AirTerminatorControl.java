@@ -35,7 +35,7 @@ public class AirTerminatorControl {
                 int maxCount = 1;
                 int reEnter = 1;
                 for (int k = 0; k<datapoints.length-1; k++){
-                    if(datapoints[k+1]-datapoints[k] == 15){
+                    if((datapoints[k+1]-datapoints[k])%(24*60) == 15){
                         continuous++;
                     }else{
                         reEnter++;
