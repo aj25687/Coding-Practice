@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "Leapyear",
+            "request": "launch",
+            "mainClass": "codequest.Leapyear",
+            "projectName": "Fun-Stuff_89de7d61"
+        },
+        {
+            "type": "java",
             "name": "IsItHotInHere",
             "request": "launch",
             "mainClass": "codequest.IsItHotInHere",
