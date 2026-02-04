@@ -1,0 +1,25 @@
+package codequest;
+
+import java.util.Scanner;
+
+public class Leapyear {
+    public static void main (String[] args){
+        Scanner scan = new Scanner(System.in);
+        int cases = scan.nextInt(); scan.nextLine();
+        for(int i = 0; i<cases; i++){
+            int year = scan.nextInt(); scan.nextLine();
+            if(year>1582 && year%4.00==0){
+                if(year%400.00==0){
+                    System.out.println("YES");
+                }else{
+                    if(year%100.00==0){
+                        System.out.println("NO");
+                    }
+                }
+            }else{
+                System.out.println("NO");
+            }
+        }
+        scan.close();
+    }
+}
