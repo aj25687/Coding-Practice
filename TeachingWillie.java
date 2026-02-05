@@ -12,6 +12,7 @@ public class TeachingWillie
         System.out.println("Hello "+ name+"!");
         int age = 15;
         double favDecimal = 0.00001;
+        System.out.println(favDecimal);
         //doubles allow you to use decimal points!
  
         boolean isAlive = true;
@@ -52,7 +53,7 @@ public class TeachingWillie
         }
         System.out.println(x+" "+y+" "+z);
 
-
+        scan.close();
     }
 
 

@@ -41,7 +41,9 @@ public class BringJohnGreenHome {
                 y=y+h*fx;
                 x=x+h;
             }
-           System.out.printf("%.3f%n",y); 
+            int newY = (int)y*1000;
+            double y2 = newY/1000;
+           System.out.println(y2); 
         }
     }
 }

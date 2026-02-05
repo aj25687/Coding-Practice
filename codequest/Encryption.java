@@ -33,8 +33,8 @@ public class Encryption {
                         String targetLetter = phrase.substring(l, l+1);
                         int targetIndex = 0;
                         for (int m = 0; m < 53; m++) {
-                            if (alphabet[m].equals(targetLetter)) { // Use .equals() for string comparison
-                            targetIndex = m; // Return the index if found
+                            if (alphabet[m].equals(targetLetter)) { 
+                            targetIndex = m; 
                             }
                         }
                         newPhrase += cipherArray[targetIndex];
