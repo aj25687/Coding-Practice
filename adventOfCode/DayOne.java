@@ -28,5 +28,6 @@ public class DayOne {
                 System.out.println(counter);
             }
         }
+        scan.close();
     }
 }
