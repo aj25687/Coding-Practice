@@ -1,7 +1,6 @@
 package codequest;
-
+import java.text.DecimalFormat;
 import java.util.Scanner;
-
 public class BringJohnGlenHome {
     
     public static void main(String[] args) {
@@ -10,18 +9,18 @@ public class BringJohnGlenHome {
         for(int i = 0; i<cases; i++){
             String[]nums = scan.nextLine().split(" ");
             for(int k = 0; k<nums.length; k++){
-                if (nums[k].indexOf("𝜋")>-1){
-                    double num = Double.parseDouble(nums[k].substring(0, nums[k].indexOf("π")))*Math.PI;
-                    String num2 = nums[k].substring(nums[k].indexOf("π"));
-                    if(num2.indexOf("+")>-1){
-                        num += Double.parseDouble(num2.substring(1));
-                    }else if(num2.indexOf("-")>-1){
-                        num -= Double.parseDouble(num2.substring(1));
-                    }else if(num2.indexOf("/")>-1){
-                        num /= Double.parseDouble(num2.substring(1));
-                    }
-                    nums[k] = String.valueOf(num);
-                }
+                // if (nums[k].indexOf("𝜋")>-1){
+                //     double num = Double.parseDouble(nums[k].substring(0, nums[k].indexOf("π")))*Math.PI;
+                //     String num2 = nums[k].substring(nums[k].indexOf("π"));
+                //     if(num2.indexOf("+")>-1){
+                //         num += Double.parseDouble(num2.substring(1));
+                //     }else if(num2.indexOf("-")>-1){
+                //         num -= Double.parseDouble(num2.substring(1));
+                //     }else if(num2.indexOf("/")>-1){
+                //         num /= Double.parseDouble(num2.substring(1));
+                //     }
+                //     nums[k] = String.valueOf(num);
+                // }
             }
             double x = Double.parseDouble(nums[0]); //X0
             double y = Double.parseDouble(nums[1]); //Y0
@@ -41,9 +40,8 @@ public class BringJohnGlenHome {
                 y=y+h*fx;
                 x=x+h;
             }
-            int newY = (int)y*1000;
-            double y2 = newY/1000;
-           System.out.println(y2); 
+            DecimalFormat df = new DecimalFormat("0.###");
+            System.out.println(df.format(y)); 
         }
         scan.close();
     }
