@@ -12,5 +12,6 @@ public class FoveatedRendering {
             int y = Integer.parseInt(coor[1]);
             
         }
+        scan.close();
     }
 }

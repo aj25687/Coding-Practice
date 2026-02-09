@@ -21,5 +21,6 @@ public class IsItHotInHere {
                 }
             }
         }
+        scan.close();
     }
 }

@@ -45,5 +45,6 @@ public class BringJohnGlenHome {
             double y2 = newY/1000;
            System.out.println(y2); 
         }
+        scan.close();
     }
 }

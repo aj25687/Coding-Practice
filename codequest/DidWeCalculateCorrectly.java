@@ -55,6 +55,7 @@ public class DidWeCalculateCorrectly {
                 System.out.println(formatted);
             }
         }
+        scan.close();
     }
 
     private static List<String> tokenize(String expr) {

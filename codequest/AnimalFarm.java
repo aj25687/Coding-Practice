@@ -9,5 +9,6 @@ public class AnimalFarm {
             int totalLegs = Integer.parseInt(a[0])*2 + Integer.parseInt(a[1])*4 + Integer.parseInt(a[2])*4;
             System.out.println(totalLegs);;
         }
+        scan.close();
     }   
 }

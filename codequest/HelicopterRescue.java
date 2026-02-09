@@ -1,13 +1,10 @@
 package codequest;
-
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Scanner;
-
 public class HelicopterRescue {
     record LandingZone(int elevation, int y, int x) {}
-
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         

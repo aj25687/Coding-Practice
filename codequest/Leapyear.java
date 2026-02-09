@@ -25,5 +25,6 @@ public class Leapyear {
                 }
             }
         }
+        scan.close();
     }
 }
