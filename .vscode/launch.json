@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "HelicopterRescue",
+            "request": "launch",
+            "mainClass": "codequest.HelicopterRescue",
+            "projectName": "Fun-Stuff_89de7d61"
+        },
+        {
+            "type": "java",
             "name": "BringJohnGreenHome",
             "request": "launch",
             "mainClass": "codequest.BringJohnGreenHome",
