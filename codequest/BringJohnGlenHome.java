@@ -2,7 +2,7 @@ package codequest;
 
 import java.util.Scanner;
 
-public class BringJohnGreenHome {
+public class BringJohnGlenHome {
     
     public static void main(String[] args) {
         Scanner scan = new Scanner(System.in);
