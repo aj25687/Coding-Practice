@@ -1,24 +1,29 @@
-import sys
-import math
-import string
+def withindim(xval, yval, dim):
+    return 0 <= xval and xval < dim and 0 <= yval and yval < dim
 
-def within(xval, yval, dim):
-    return 0 <= xval and xval < dim and 0 <= yval < dim
+def numpossibilities(y,x):
+    global maze, tot_poss
 
-def numpossibilites(x, y):
-    global maze, tot_poss, dim 
-    if within(y, x, din) and maze[y][x]:
-        if (x == dim-1) and y == dim:
-            tot_poss +=1
-        else:
+    if withindim(y,x, dim) and maze[y][x]:
+
+        if x == dim - 1 and y == dim - 1:
+            tot_poss += 1
+        else: 
             maze[y][x] = 0
-            numpossibilites(y, x+1)
-            numpossibilites(y, x-1)
-            numpossibilites(y+1, x)            
-            numpossibilites(y-1, x)
+            for yn,xn in [(y,x+1),(y,x-1),(y-1,x),(y+1,x)]:
+                numpossibilities(yn,xn)
             maze[y][x] = 1
 
-cases = int*(sys.stdin.readline().rstrip())
-for cases in range(cases):
+
+for i in range(int(input())):
     dim = int(input())
-    
+    maze = []
+
+    for j in range(dim):
+        line = input()
+        tflist = list(map(lambda n: n=="1", line))
+        maze.append(tflist)
+
+    tot_poss = 0
+    numpossibilities(0,0)
+    print(tot_poss)
