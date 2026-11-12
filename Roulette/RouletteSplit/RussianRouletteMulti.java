@@ -76,5 +76,6 @@ public class RussianRouletteMulti {
                 System.out.println("GUN MALFUNCTIONED! Player " + i + " is still alive. CONGRATS!");
             }
         }
+        System.out.println(cont);
     }
 }

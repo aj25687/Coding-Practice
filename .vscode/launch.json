@@ -6,6 +6,34 @@
     "configurations": [
         {
             "type": "java",
+            "name": "autocorrect",
+            "request": "launch",
+            "mainClass": "codequest.autocorrect",
+            "projectName": "Fun-Stuff_a72e035"
+        },
+        {
+            "type": "java",
+            "name": "Apples",
+            "request": "launch",
+            "mainClass": "Apples",
+            "projectName": "Fun-Stuff_89de7d61"
+        },
+        {
+            "type": "java",
+            "name": "CharlieQuebec",
+            "request": "launch",
+            "mainClass": "codequest.CharlieQuebec",
+            "projectName": "Fun-Stuff_89de7d61"
+        },
+        {
+            "type": "java",
+            "name": "Wordle",
+            "request": "launch",
+            "mainClass": "Wordle",
+            "projectName": "Fun-Stuff_89de7d61"
+        },
+        {
+            "type": "java",
             "name": "EndianHandler",
             "request": "launch",
             "mainClass": "codequest.EndianHandler",
