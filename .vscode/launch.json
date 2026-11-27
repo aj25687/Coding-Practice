@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "Password",
+            "request": "launch",
+            "mainClass": "codequest.Password",
+            "projectName": "Fun-Stuff_a72e035"
+        },
+        {
+            "type": "java",
             "name": "autocorrect",
             "request": "launch",
             "mainClass": "codequest.autocorrect",
